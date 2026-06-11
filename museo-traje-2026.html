@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="stylesheet" href="css/estilos.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="imagenes/favicon.jpg">
+    <title>Museo del Traje 2026</title>
+    <style>
+        .exhibition-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .exhibition-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .exhibition-header h1 {
+            margin-bottom: 0.5rem;
+        }
+
+        .exhibition-meta {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 4/3;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 200ms ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            .gallery {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            padding: 0.75rem 1.5rem;
+            background: #333;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 250ms ease;
+            position: relative;
+        }
+
+        .back-link:hover {
+            background: #222;
+            transform: translateX(-4px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html">CÉSAR CONTRERAS</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li>
+                    <a href="work.html">Work</a>
+                    <ul class="dropdown">
+                        <li><a href="obra1.html">Sed de luz</a></li>
+                        <li><a href="obra2.html">Piel sobre piel</a></li>
+                        <li><a href="obra3.html">Carnificación</a></li>
+                        <li><a href="obra4.html">Gesto</a></li>
+                        <li><a href="obra5.html">Simbiosis</a></li>
+                        <li><a href="obra6.html">Cuerpo expía</a></li>
+                        <li><a href="obra7.html">Óseo</a></li>
+                    </ul>
+                </li>
+                <li><a href="About.html">About</a></li>
+                <li><a href="exhibitions.html">Exhibitions</a></li>
+                <li><a href="LookYourStyle.html">Look Your Style</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="exhibition-container">
+            <a href="exhibitions.html" class="back-link">← Return to Exhibitions</a>
+
+            <div class="exhibition-header">
+                <h1>Museo del Traje 2026</h1>
+            </div>
+
+            <div class="gallery">
+                <div class="gallery-item"><img src="imagenes/ms1.jpeg" alt="Museo Traje 1"></div>
+                <div class="gallery-item"><img src="imagenes/ms2.jpeg" alt="Museo Traje 2"></div>
+                <div class="gallery-item"><img src="imagenes/ms3.jpeg" alt="Museo Traje 3"></div>
+                <div class="gallery-item"><img src="imagenes/ms4.jpeg" alt="Museo Traje 4"></div>
+                <div class="gallery-item"><img src="imagenes/ms5.jpeg" alt="Museo Traje 5"></div>
+                <div class="gallery-item"><img src="imagenes/ms6.jpeg" alt="Museo Traje 6"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <span class="footer-item">&copy; 2026 César Contreras. All rights reserved.</span>
+            <a class="footer-item" href="mailto:cesarleo2710@gmail.com" target="_blank" rel="noopener noreferrer">            <img class="gmail-icon" src="imagenes/gmail.png" alt="Gmail logo"><span>cesarleo2710@gmail.com</span>            </a>
+            <a class="footer-item" href="https://www.instagram.com/cesar.contreras3?igsh=MTBqOHNwMzVteGNuMg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">            <img src="imagenes/ig.png" alt="IG logo"><span>cesar.contreras3</span>            </a>
+        </div>
+    </footer>
+</body>
+</html>
+
+
+

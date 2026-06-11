@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="stylesheet" href="css/estilos.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="imagenes/favicon.jpg">
+    <title>Exhibitions</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/image-map-resizer/1.0.10/imageMapResizer.min.js"></script>
+    <style>
+        .exhibitions-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            padding: 2rem 1rem;
+        }
+
+        .exhibitions-map {
+            position: relative;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .exhibitions-map img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .hotspot {
+            position: absolute;
+            cursor: pointer;
+            transition: all 200ms ease;
+            border: 2px solid transparent;
+        }
+
+        .hotspot:hover {
+            transform: scale(1.15);
+            border-color: rgba(0, 0, 0, 0.3);
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.25) inset;
+            z-index: 100;
+        }
+
+        .hotspot-label {
+            display: none;
+            position: absolute;
+            background: rgba(0, 0, 0, 0.85);
+            color: white;
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            z-index: 100;
+        }
+
+        .hotspot:hover .hotspot-label {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html">CÉSAR CONTRERAS</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li>
+                    <a href="work.html">Work</a>
+                    <ul class="dropdown">
+                        <li><a href="obra1.html">Sed de luz</a></li>
+                        <li><a href="obra2.html">Piel sobre piel</a></li>
+                        <li><a href="obra3.html">Carnificación</a></li>
+                        <li><a href="obra4.html">Gesto</a></li>
+                        <li><a href="obra5.html">Simbiosis</a></li>
+                        <li><a href="obra6.html">Cuerpo expía</a></li>
+                        <li><a href="obra7.html">Óseo</a></li>
+                    </ul>
+                </li>
+                <li><a href="About.html">About</a></li>
+                <li><a href="exhibitions.html">Exhibitions</a></li>
+                <li><a href="LookYourStyle.html">Look Your Style</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1 style="text-align: center; margin-bottom: 2rem;">Exhibitions</h1>
+        
+        <section class="exhibitions-container">
+<div class="exhibitions-map">
+                <img id="mapa" src="imagenes/mapa.jpeg" usemap="#image-map">
+
+                <map name="image-map">
+                    <area target="_self" alt="Pal callejón" title="Pal callejón" href="pal-callejon.html" coords="229,777,614,884" shape="rect">
+                    <area target="_self" alt="Museo del traje" title="Museo del traje" href="museo-traje-2026.html" coords="626,776,1038,885" shape="rect">
+                    <area target="_self" alt="De las manos y las maneras " title="De las manos y las maneras " href="manos-maneras.html" coords="1055,780,1576,879" shape="rect">
+                </map>
+            </div>
+            <p style="text-align: center; color: #666; max-width: 700px;">
+                Haz click en el mapa para explorar nuestras exhibiciones
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <span class="footer-item">&copy; 2026 César Contreras. All rights reserved.</span>
+            <a class="footer-item" href="mailto:cesarleo2710@gmail.com" target="_blank" rel="noopener noreferrer">            <img class="gmail-icon" src="imagenes/gmail.png" alt="Gmail logo"><span>cesarleo2710@gmail.com</span>            </a>
+            <a class="footer-item" href="https://www.instagram.com/cesar.contreras3?igsh=MTBqOHNwMzVteGNuMg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">            <img src="imagenes/ig.png" alt="IG logo"><span>cesar.contreras3</span>            </a>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof imageMapResize === 'function') {
+                imageMapResize();
+            }
+
+            const img = document.getElementById('mapa');
+            const map = document.querySelector('map[name="image-map"]');
+            if (!img || !map) return;
+
+            function buildOverlays() {
+                const nw = img.naturalWidth;
+                const nh = img.naturalHeight;
+                if (!nw || !nh) {
+                    // try again shortly if image natural size not available yet
+                    setTimeout(buildOverlays, 50);
+                    return;
+                }
+
+                const areas = map.querySelectorAll('area');
+                areas.forEach(a => {
+                    const coords = a.coords.split(',').map(Number);
+                    if (coords.length < 4) return;
+                    const [x1, y1, x2, y2] = coords;
+                    const left = (x1 / nw) * 100;
+                    const top = (y1 / nh) * 100;
+                    const width = ((x2 - x1) / nw) * 100;
+                    const height = ((y2 - y1) / nh) * 100;
+
+                    const link = document.createElement('a');
+                    link.className = 'hotspot';
+                    link.href = a.href || '#';
+                    link.title = a.title || a.alt || '';
+                    link.setAttribute('aria-label', a.alt || a.title || '');
+                    link.target = a.target || '_self';
+                    link.style.position = 'absolute';
+                    link.style.left = left + '%';
+                    link.style.top = top + '%';
+                    link.style.width = width + '%';
+                    link.style.height = height + '%';
+                    link.style.zIndex = '50';
+                    link.style.display = 'block';
+                    link.style.background = 'transparent';
+
+                    img.parentElement.appendChild(link);
+                });
+
+                // hide the original map to avoid duplicate interaction
+                map.style.display = 'none';
+            }
+
+            if (img.complete) buildOverlays(); else img.addEventListener('load', buildOverlays);
+        });
+    </script>
+
+</body>
+</html>
+
+
+
+
